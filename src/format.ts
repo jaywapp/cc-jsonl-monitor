@@ -4,13 +4,22 @@ export function formatBytes(bytes: number): string {
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 }
 
+// Building Intl.DateTimeFormat is costly and every event card calls formatTime on each render.
+const timeFormatters = new Map<string, Intl.DateTimeFormat>();
+
 export function formatTime(value: string | null | undefined, timezone = 'local', dateOnly = false): string {
   if (!value || !Number.isFinite(Date.parse(value))) return '시각 미상';
-  return new Intl.DateTimeFormat('ko-KR', {
-    year: 'numeric', month: '2-digit', day: '2-digit',
-    ...(dateOnly ? {} : { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }),
-    ...(timezone === 'utc' ? { timeZone: 'UTC' } : {}),
-  }).format(new Date(value));
+  const key = `${timezone === 'utc' ? 'utc' : 'local'}:${dateOnly ? 'date' : 'time'}`;
+  let formatter = timeFormatters.get(key);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat('ko-KR', {
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      ...(dateOnly ? {} : { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }),
+      ...(timezone === 'utc' ? { timeZone: 'UTC' } : {}),
+    });
+    timeFormatters.set(key, formatter);
+  }
+  return formatter.format(new Date(value));
 }
 
 export function redact(text: string, enabled: boolean): string {
