@@ -1,0 +1,3 @@
+{"type":"user","sessionId":"contract-tail","timestamp":"2026-10-01T13:00:00Z","message":{"role":"user","content":"Write the report."}}
+{"type":"assistant","sessionId":"contract-tail","timestamp":"2026-10-01T13:00:01Z","message":{"role":"assistant","content":[{"type":"text","text":"Done."}]}}
+{"type":"assistant","sessionId":"contract-tail","timestamp":"2026-10-01T13:00:02Z","message":{"role":"assistant","content":[{"type":"text","text":"being writ

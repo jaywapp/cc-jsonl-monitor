@@ -1,0 +1,6 @@
+{"type":"user","sessionId":"contract-unknown","timestamp":"2026-10-01T10:00:00Z","message":{"role":"user","content":"Run the check."}}
+{"type":"future-event-kind","sessionId":"contract-unknown","timestamp":"2026-10-01T10:00:01Z","payload":{"nested":{"flag":true},"items":[1,2,3]}}
+{"type":"assistant","sessionId":"contract-unknown","timestamp":"2026-10-01T10:00:02Z","newOptionalField":{"a":1},"message":{"role":"assistant","content":[{"type":"future-block","data":"opaque"},{"type":"tool_use","id":"call-u1","name":"Bash","input":{"command":"npm test"},"newToolField":"x"}]}}
+{"type":"user","sessionId":"contract-unknown","timestamp":"2026-10-01T10:00:03Z","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"call-u1","content":"ok"}]}}
+{"type":"another-future-kind","sessionId":"contract-unknown"}
+{"type":"assistant","sessionId":"contract-unknown","timestamp":"2026-10-01T10:00:04Z","message":{"role":"assistant","content":[{"type":"text","text":"Check passed."}]}}

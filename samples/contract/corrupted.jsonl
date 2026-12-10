@@ -1,0 +1,6 @@
+{"type":"user","sessionId":"contract-corrupt","timestamp":"2026-10-01T12:00:00Z","message":{"role":"user","content":"First."}}
+{"type":"assistant","sessionId":"contract-corrupt","timestamp":"2026-10-01T12:00:01Z","message":{"role":"assistant","content":[{"type":"text","text":"broken
+this line is not json
+{"type":"assistant","sessionId":"contract-corrupt",}
+{"type":"user","sessionId":"contract-corrupt","timestamp":"2026-10-01T12:00:04Z","message":{"role":"user","content":"Still here after the corrupted lines."}}
+{"type":"assistant","sessionId":"contract-corrupt","timestamp":"2026-10-01T12:00:05Z","message":{"role":"assistant","content":[{"type":"text","text":"Recovered."}]}}
