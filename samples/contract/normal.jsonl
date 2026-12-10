@@ -1,0 +1,7 @@
+{"type":"system","sessionId":"contract-normal","timestamp":"2026-10-01T09:00:00Z","cwd":"/demo/contract","content":"Synthetic contract sample."}
+{"type":"user","sessionId":"contract-normal","timestamp":"2026-10-01T09:00:01Z","cwd":"/demo/contract","message":{"role":"user","content":"List the files in the demo project."}}
+{"type":"assistant","sessionId":"contract-normal","timestamp":"2026-10-01T09:00:02Z","message":{"role":"assistant","content":[{"type":"thinking","thinking":"Run a directory listing."},{"type":"text","text":"Listing the files now."},{"type":"tool_use","id":"call-1","name":"Bash","input":{"command":"ls"}}]}}
+{"type":"user","sessionId":"contract-normal","timestamp":"2026-10-01T09:00:03Z","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"call-1","content":"README.md\nsrc"}]}}
+{"type":"assistant","sessionId":"contract-normal","timestamp":"2026-10-01T09:00:04Z","message":{"role":"assistant","content":[{"type":"tool_use","id":"call-2","name":"Read","input":{"file_path":"/demo/contract/missing.txt"}}]}}
+{"type":"user","sessionId":"contract-normal","timestamp":"2026-10-01T09:00:05Z","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"call-2","is_error":true,"content":"File not found."}]}}
+{"type":"assistant","sessionId":"contract-normal","timestamp":"2026-10-01T09:00:06Z","message":{"role":"assistant","content":[{"type":"text","text":"The project has a README and a src folder."}]}}

@@ -1,0 +1,11 @@
+{"type":"user","sessionId":"contract-missing","timestamp":"2026-10-01T11:00:00Z","message":{"role":"user","content":"Start."}}
+{"type":"user","sessionId":"contract-missing","message":{"role":"user"}}
+{"type":"assistant","timestamp":"2026-10-01T11:00:02Z","message":{"content":[{"type":"text","text":"No session id here."}]}}
+{"type":"assistant","sessionId":"contract-missing","timestamp":"not-a-date","message":{"role":"assistant","content":[{"type":"tool_use","name":"Bash","input":{"command":"pwd"}}]}}
+{"type":"assistant","sessionId":"contract-missing","timestamp":"2026-10-01T11:00:04Z","message":{"role":"assistant","content":[{"type":"tool_use","id":"call-m1","input":{}}]}}
+{"sessionId":"contract-missing"}
+[1,2,3]
+"just a string"
+42
+null
+{"type":"user","sessionId":"contract-missing","timestamp":"2026-10-01T11:00:09Z","message":{"role":"user","content":[{"type":"tool_result","content":"orphan result"}]}}
